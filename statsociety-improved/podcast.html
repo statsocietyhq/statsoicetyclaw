@@ -1,0 +1,606 @@
+<!-- 
+  Stat Society - Podcast Page
+  Improvements: Email capture, Google Analytics, Exit-intent popup,
+  SEO meta tags, Social proof, Improved CTAs, Responsive design
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Podcast · Stat Society · The Unfiltered Digital Sanctuary for HCWs</title>
+  
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="The Stat Society Podcast: Raw conversations with healthcare workers. The stories they don't teach you in nursing school. Join 1,200+ HCWs listening weekly.">
+  <meta name="keywords" content="healthcare podcast, nurse podcast, doctor podcast, medical podcast, healthcare worker stories, HCW podcast">
+  <meta name="author" content="Stat Society">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://statsociety.io/podcast.html">
+  
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://statsociety.io/podcast.html">
+  <meta property="og:title" content="Podcast · Stat Society · The Unfiltered Digital Sanctuary for HCWs">
+  <meta property="og:description" content="Raw conversations with healthcare workers. The stories they don't teach you in nursing school.">
+  <meta property="og:image" content="https://statsociety.io/podcast-og.jpg">
+  
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="The Stat Society Podcast">
+  <meta name="twitter:description" content="Raw conversations with healthcare workers. The stories they don't teach you in nursing school.">
+  
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-XXXXXXXXXX');
+  </script>
+  
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{
+      --teal:#1D9E75;
+      --teal-dark:#0F6E56;
+      --teal-mid:#5DCAA5;
+      --teal-light:#E1F5EE;
+      --blue:#378ADD;
+      --blue-dark:#2A6CB3;
+      --black:#0a0a0a;
+      --off:#141414;
+      --card:#1a1a1a;
+      --card-hover:#222222;
+      --gray:#888;
+      --gray-light:#b3b3b3;
+      --white:#fff;
+      --transition:all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    html{scroll-behavior:smooth}
+    body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:var(--black);color:var(--white);overflow-x:hidden;line-height:1.6;-webkit-font-smoothing:antialiased}
+    a{text-decoration:none;color:inherit;transition:var(--transition)}
+    img{max-width:100%;height:auto;display:block}
+    
+    /* Navigation */
+    nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:14px 40px;background:rgba(10,10,10,0.95);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,0.05);transition:var(--transition)}
+    nav.scrolled{padding:10px 40px;background:rgba(10,10,10,0.98)}
+    .nav-brand{display:flex;align-items:center;gap:10px}
+    .nav-logo{width:38px;height:38px;border-radius:50%;object-fit:cover}
+    .nav-name{font-size:17px;font-weight:800;letter-spacing:-0.02em;color:var(--white)}
+    .nav-name span{color:var(--teal)}
+    .nav-links{display:flex;gap:4px}
+    .nav-link{font-size:13px;font-weight:500;padding:8px 16px;border-radius:8px;color:var(--gray);transition:var(--transition)}
+    .nav-link:hover{color:var(--white);background:rgba(255,255,255,0.08)}
+    .nav-link.active{color:var(--teal-mid);background:rgba(29,158,117,0.12)}
+    .nav-cta{font-size:13px;font-weight:600;padding:10px 22px;background:var(--teal);color:var(--white);border-radius:8px;transition:var(--transition)}
+    .nav-cta:hover{background:var(--teal-dark);transform:translateY(-2px)}
+    .mobile-menu-btn{display:none;flex-direction:column;gap:5px;padding:8px;background:none;border:none;cursor:pointer}
+    .mobile-menu-btn span{width:24px;height:2px;background:var(--white);transition:var(--transition)}
+    
+    /* Page Layout */
+    .page{padding:120px 40px 80px;max-width:1100px;margin:0 auto}
+    .eyebrow{font-size:12px;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;color:var(--teal-mid);margin-bottom:16px}
+    h1{font-size:clamp(40px,6vw,64px);font-weight:800;letter-spacing:-0.03em;line-height:1.05;margin-bottom:20px}
+    h1 .accent,h2 .accent{color:var(--teal)}
+    h2{font-size:clamp(28px,4vw,40px);font-weight:800;letter-spacing:-0.025em;line-height:1.1;margin-bottom:16px}
+    
+    /* Podcast Hero */
+    .podcast-hero{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;margin-bottom:80px}
+    .podcast-cover{background:linear-gradient(135deg, var(--card) 0%, var(--off) 100%);border:1px solid rgba(255,255,255,0.06);border-radius:24px;padding:40px;display:flex;align-items:center;justify-content:center;min-height:400px;position:relative;overflow:hidden}
+    .podcast-cover::before{content:'';position:absolute;top:0;left:0;right:0;bottom:0;background:linear-gradient(135deg, rgba(29,158,117,0.1) 0%, transparent 50%);pointer-events:none}
+    .podcast-cover-art{width:100%;max-width:300px;border-radius:16px;box-shadow:0 25px 50px rgba(0,0,0,0.5);position:relative;z-index:1;background:var(--card);aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:120px}
+    .podcast-content h1{margin-bottom:20px}
+    .podcast-content p{font-size:18px;color:rgba(255,255,255,0.7);line-height:1.7;margin-bottom:28px}
+    
+    /* Listen Buttons */
+    .listen-buttons{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:32px}
+    .listen-btn{display:inline-flex;align-items:center;gap:10px;font-size:14px;font-weight:600;padding:12px 24px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:8px;color:var(--white);cursor:pointer;transition:var(--transition)}
+    .listen-btn:hover{background:rgba(29,158,117,0.1);border-color:var(--teal)}
+    .listen-btn svg{width:20px;height:20px;fill:currentColor}
+    
+    /* Podcast Stats */
+    .podcast-stats{display:flex;gap:40px}
+    .podcast-stat{text-align:center}
+    .podcast-stat .number{font-size:36px;font-weight:800;color:var(--teal);line-height:1}
+    .podcast-stat .label{font-size:13px;color:var(--gray);margin-top:4px;text-transform:uppercase;letter-spacing:0.08em}
+    
+    /* Social Proof */
+    .social-proof-section{background:var(--card);border:1px solid rgba(255,255,255,0.06);border-radius:20px;padding:40px;text-align:center;margin-bottom:60px}
+    .social-proof-section h2{margin-bottom:16px}
+    .social-proof-section p{font-size:17px;color:var(--gray);margin-bottom:32px;max-width:600px;margin-left:auto;margin-right:auto}
+    .social-proof-stats{display:flex;justify-content:center;gap:60px;flex-wrap:wrap}
+    .social-proof-stats .stat h4{font-size:48px;font-weight:800;color:var(--teal);line-height:1}
+    .social-proof-stats .stat p{font-size:14px;color:var(--gray);margin:8px 0 0;text-transform:uppercase;letter-spacing:0.08em}
+    
+    /* Episodes */
+    .episodes-section{margin-bottom:60px}
+    .episodes-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:32px}
+    .episodes-header h2{margin:0}
+    .view-all{font-size:14px;font-weight:600;color:var(--teal);display:flex;align-items:center;gap:6px}
+    .view-all:hover{color:var(--teal-mid)}
+    
+    .episode-card{background:var(--card);border:1px solid rgba(255,255,255,0.06);border-radius:16px;padding:24px;display:flex;gap:20px;align-items:center;margin-bottom:16px;transition:var(--transition)}
+    .episode-card:hover{border-color:rgba(29,158,117,0.2);transform:translateX(4px)}
+    .episode-number{width:56px;height:56px;background:var(--teal);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:800;flex-shrink:0}
+    .episode-content{flex:1}
+    .episode-content h3{font-size:18px;font-weight:700;margin-bottom:6px}
+    .episode-content p{font-size:14px;color:var(--gray);line-height:1.5;margin:0}
+    .episode-meta{display:flex;gap:16px;margin-top:10px;font-size:13px;color:var(--gray)}
+    .episode-meta span{display:flex;align-items:center;gap:6px}
+    .episode-play{width:48px;height:48px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:var(--transition);flex-shrink:0}
+    .episode-play:hover{background:var(--teal);border-color:var(--teal)}
+    .episode-play svg{width:20px;height:20px;fill:currentColor;margin-left:2px}
+    
+    /* Subscribe CTA */
+    .subscribe-cta{background:linear-gradient(135deg, var(--off) 0%, var(--card) 100%);border:1px solid rgba(255,255,255,0.06);border-radius:20px;padding:60px 40px;text-align:center;margin-bottom:60px}
+    .subscribe-cta h2{margin-bottom:16px}
+    .subscribe-cta p{font-size:17px;color:var(--gray);margin-bottom:32px;max-width:500px;margin-left:auto;margin-right:auto}
+    .subscribe-platforms{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+    .subscribe-platform{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:600;padding:16px 28px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:10px;color:var(--white);transition:var(--transition)}
+    .subscribe-platform:hover{background:var(--teal);border-color:var(--teal);transform:translateY(-2px)}
+    .subscribe-platform svg{width:24px;height:24px;fill:currentColor}
+    
+    /* Buttons */
+    .btn{display:inline-flex;align-items:center;gap:10px;font-size:15px;font-weight:600;padding:16px 32px;border-radius:10px;cursor:pointer;transition:var(--transition);border:none}
+    .btn-teal{background:var(--teal);color:var(--white);box-shadow:0 4px 14px rgba(29,158,117,0.3)}
+    .btn-teal:hover{background:var(--teal-dark);transform:translateY(-2px)}
+    .btn-ghost{background:transparent;color:var(--white);border:1.5px solid rgba(255,255,255,0.2)}
+    .btn-ghost:hover{border-color:var(--teal);background:rgba(29,158,117,0.1)}
+    
+    /* Email Capture */
+    .email-capture-section{padding:80px 40px;background:linear-gradient(135deg, var(--off) 0%, var(--card) 100%);border-top:1px solid rgba(255,255,255,0.05)}
+    .email-capture-container{max-width:700px;margin:0 auto;text-align:center}
+    .email-capture-title{font-size:clamp(28px,4vw,40px);font-weight:800;margin-bottom:16px}
+    .email-capture-title .accent{color:var(--teal)}
+    .email-capture-subtitle{font-size:17px;color:var(--gray);margin-bottom:36px;line-height:1.6}
+    .email-form{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+    .email-input{flex:1;min-width:280px;max-width:400px;font-size:16px;background:rgba(255,255,255,0.05);border:2px solid rgba(255,255,255,0.1);border-radius:12px;color:var(--white);padding:18px 24px;outline:none;transition:var(--transition)}
+    .email-input:focus{border-color:var(--teal);background:rgba(255,255,255,0.08)}
+    .email-input::placeholder{color:rgba(255,255,255,0.35)}
+    .email-submit{font-size:16px;font-weight:600;padding:18px 36px;background:var(--teal);color:var(--white);border:none;border-radius:12px;cursor:pointer;transition:var(--transition)}
+    .email-submit:hover{background:var(--teal-dark);transform:translateY(-2px)}
+    .email-privacy{font-size:13px;color:var(--gray);margin-top:20px}
+    .email-privacy a{color:var(--teal-mid);text-decoration:underline}
+    
+    /* Footer */
+    footer{background:var(--off);border-top:1px solid rgba(255,255,255,0.08);padding:60px 40px 40px}
+    .footer-container{max-width:1200px;margin:0 auto}
+    .footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;margin-bottom:48px}
+    .footer-brand{display:flex;flex-direction:column;gap:16px}
+    .footer-logo{width:44px;height:44px;border-radius:50%;object-fit:cover}
+    .footer-brand-name{font-size:18px;font-weight:800;color:var(--white)}
+    .footer-brand-name span{color:var(--teal)}
+    .footer-tagline{font-size:14px;color:var(--gray);max-width:280px;line-height:1.6}
+    .footer-social{display:flex;gap:12px;margin-top:8px}
+    .social-link{width:40px;height:40px;border-radius:10px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);display:flex;align-items:center;justify-content:center;transition:var(--transition);color:var(--white)}
+    .social-link:hover{background:var(--teal);border-color:var(--teal);transform:translateY(-3px)}
+    .social-link svg{width:20px;height:20px;fill:currentColor}
+    .footer-column h4{font-size:14px;font-weight:600;color:var(--white);margin-bottom:16px;letter-spacing:0.05em;text-transform:uppercase}
+    .footer-links{display:flex;flex-direction:column;gap:10px}
+    .footer-links a{font-size:14px;color:var(--gray);transition:var(--transition)}
+    .footer-links a:hover{color:var(--teal);padding-left:4px}
+    .footer-bottom{padding-top:24px;border-top:1px solid rgba(255,255,255,0.06);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px}
+    .footer-copyright{font-size:13px;color:var(--gray)}
+    .footer-legal{display:flex;gap:24px}
+    .footer-legal a{font-size:13px;color:var(--gray);transition:var(--transition)}
+    .footer-legal a:hover{color:var(--teal)}
+    
+    /* Exit Popup */
+    .exit-popup{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.9);backdrop-filter:blur(8px);z-index:1000;display:none;align-items:center;justify-content:center;padding:20px;opacity:0;transition:opacity 0.3s ease}
+    .exit-popup.active{display:flex;opacity:1}
+    .exit-popup-content{background:var(--card);border:1px solid rgba(255,255,255,0.1);border-radius:24px;padding:48px;max-width:480px;width:100%;text-align:center;position:relative;transform:scale(0.95);transition:transform 0.3s ease}
+    .exit-popup.active .exit-popup-content{transform:scale(1)}
+    .exit-popup-close{position:absolute;top:16px;right:16px;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,0.1);border:none;color:var(--white);font-size:24px;cursor:pointer;transition:var(--transition);display:flex;align-items:center;justify-content:center}
+    .exit-popup-close:hover{background:rgba(255,255,255,0.2)}
+    .exit-popup-icon{width:72px;height:72px;margin:0 auto 24px;background:var(--teal);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:36px}
+    .exit-popup-title{font-size:28px;font-weight:800;margin-bottom:16px}
+    .exit-popup-text{font-size:15px;color:var(--gray);margin-bottom:32px;line-height:1.6}
+    .exit-popup .email-form{flex-direction:column;align-items:stretch}
+    .exit-popup .email-input{width:100%;max-width:none}
+    
+    /* Toast */
+    .toast{position:fixed;bottom:24px;right:24px;background:var(--card);border:1px solid rgba(255,255,255,0.1);border-radius:12px;padding:16px 20px;display:flex;align-items:center;gap:12px;box-shadow:0 10px 40px rgba(0,0,0,0.4);transform:translateY(100px);opacity:0;transition:all 0.3s ease;z-index:1001}
+    .toast.show{transform:translateY(0);opacity:1}
+    .toast-icon{width:24px;height:24px;border-radius:50%;background:var(--teal);display:flex;align-items:center;justify-content:center;font-size:14px}
+    .toast-text{font-size:14px;font-weight:500}
+    
+    /* Responsive */
+    @media(max-width:1024px){
+      .podcast-hero{grid-template-columns:1fr;text-align:center}
+      .podcast-cover{order:-1;min-height:300px}
+      .listen-buttons,.podcast-stats{justify-content:center}
+      .episode-card{flex-direction:column;text-align:center;gap:16px}
+      .episode-play{margin:0 auto}
+      .footer-grid{grid-template-columns:1fr 1fr;gap:32px}
+    }
+    @media(max-width:768px){
+      nav{padding:12px 20px}
+      .nav-links{display:none}
+      .mobile-menu-btn{display:flex}
+      .page{padding:100px 20px 60px}
+      .episodes-header{flex-direction:column;gap:16px;text-align:center}
+      .subscribe-platforms{flex-direction:column;align-items:stretch}
+      .subscribe-platform{justify-content:center}
+      .footer-grid{grid-template-columns:1fr;gap:32px}
+      .footer-bottom{flex-direction:column;text-align:center}
+      .email-form{flex-direction:column;align-items:stretch}
+      .email-input{width:100%;max-width:none}
+      .exit-popup{padding:16px}
+      .exit-popup-content{padding:32px 24px}
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigation -->
+  <nav id="navbar">
+    <a href="index.html" class="nav-brand">
+      <img src="logo.png" alt="Stat Society" class="nav-logo">
+      <span class="nav-name">Stat<span>Society</span></span>
+    </a>
+    <div class="nav-links">
+      <a href="about.html" class="nav-link">About</a>
+      <a href="confess.html" class="nav-link">Confess</a>
+      <a href="podcast.html" class="nav-link active">Podcast</a>
+      <a href="drblue.html" class="nav-link">Dr. Blue</a>
+      <a href="memes.html" class="nav-link">Memes</a>
+    </div>
+    <a href="confess.html" class="nav-cta">Share Your Story</a>
+    <button class="mobile-menu-btn" aria-label="Menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </nav>
+
+  <!-- Page Content -->
+  <main class="page">
+    
+    <!-- Hero -->
+    <section class="podcast-hero">
+      <div class="podcast-content">
+        <div class="eyebrow">Now Streaming</div>
+        <h1>The Stat Society <span class="accent">Podcast</span></h1>
+        <p>Raw conversations with healthcare workers. The stories they don't teach you in nursing school. Hosted by Dr. Beard, featuring real HCWs sharing their truth.</p>
+        
+        <div class="listen-buttons">
+          <a href="#spotify" class="listen-btn">
+            <svg viewBox="0 0 24 24"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>
+            Spotify
+          </a>
+          <a href="#apple" class="listen-btn">
+            <svg viewBox="0 0 24 24"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+            Apple Podcasts
+          </a>
+          <a href="#google" class="listen-btn">
+            <svg viewBox="0 0 24 24"><path d="M12 0C5.376 0 0 5.376 0 12s5.376 12 12 12 12-5.376 12-12S18.624 0 12 0zm0 19.104c-3.924 0-7.104-3.18-7.104-7.104S8.076 4.896 12 4.896s7.104 3.18 7.104 7.104-3.18 7.104-7.104 7.104zm0-13.332c-3.432 0-6.228 2.796-6.228 6.228S8.568 18.228 12 18.228 18.228 15.432 18.228 12 15.432 5.772 12 5.772zM12 15a3 3 0 1 1 0-6 3 3 0 0 1 0 6z"/></svg>
+            Google Podcasts
+          </a>
+        </div>
+        
+        <div class="podcast-stats">
+          <div class="podcast-stat">
+            <div class="number">25+</div>
+            <div class="label">Episodes</div>
+          </div>
+          <div class="podcast-stat">
+            <div class="number">5K+</div>
+            <div class="label">Downloads</div>
+          </div>
+          <div class="podcast-stat">
+            <div class="number">4.9</div>
+            <div class="label">Rating</div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="podcast-cover">
+        <div class="podcast-cover-art">🎧</div>
+      </div>
+    </section>
+
+    <!-- Social Proof -->
+    <section class="social-proof-section">
+      <h2>Join <span class="accent">1,200+ Listeners</span></h2>
+      <p>Healthcare workers tuning in weekly for real stories, honest conversations, and the community they can't find anywhere else.</p>
+      
+      <div class="social-proof-stats">
+        <div class="stat">
+          <h4>5K+</h4>
+          <p>Downloads</p>
+        </div>
+        <div class="stat">
+          <h4>25+</h4>
+          <p>Episodes</p>
+        </div>
+        <div class="stat">
+          <h4>4.9★</h4>
+          <p>Average Rating</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Episodes -->
+    <section class="episodes-section">
+      <div class="episodes-header">
+        <h2>Latest <span class="accent">Episodes</span></h2>
+        <a href="#all" class="view-all">View All Episodes →</a>
+      </div>
+      
+      <div class="episode-card">
+        <div class="episode-number">26</div>
+        <div class="episode-content">
+          <h3>The Night Shift Chronicles: Stories from the Dark Side</h3>
+          <p>Three night shift nurses share their wildest stories from the wee hours of the morning.</p>
+          <div class="episode-meta">
+            <span>⏱️ 45 min</span>
+            <span>📅 Jan 15, 2025</span>
+            <span>▶️ 1.2K plays</span>
+          </div>
+        </div>
+        <button class="episode-play" aria-label="Play episode">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </button>
+      </div>
+      
+      <div class="episode-card">
+        <div class="episode-number">25</div>
+        <div class="episode-content">
+          <h3>Burnout: When the Job Takes Everything</h3>
+          <p>A raw conversation about burnout, recovery, and finding your way back from the edge.</p>
+          <div class="episode-meta">
+            <span>⏱️ 52 min</span>
+            <span>📅 Jan 8, 2025</span>
+            <span>▶️ 2.1K plays</span>
+          </div>
+        </div>
+        <button class="episode-play" aria-label="Play episode">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </button>
+      </div>
+      
+      <div class="episode-card">
+        <div class="episode-number">24</div>
+        <div class="episode-content">
+          <h3>Code Blue: A Look Inside Emergency Response</h3>
+          <p>An ER nurse shares what really happens during a code—and how it changes you.</p>
+          <div class="episode-meta">
+            <span>⏱️ 38 min</span>
+            <span>📅 Jan 1, 2025</span>
+            <span>▶️ 1.8K plays</span>
+          </div>
+        </div>
+        <button class="episode-play" aria-label="Play episode">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </button>
+      </div>
+      
+      <div class="episode-card">
+        <div class="episode-number">23</div>
+        <div class="episode-content">
+          <h3>New Nurse, New Nightmares: First Year Stories</h3>
+          <p>Recent grads share their most terrifying, hilarious, and heartwarming first-year moments.</p>
+          <div class="episode-meta">
+            <span>⏱️ 41 min</span>
+            <span>📅 Dec 25, 2024</span>
+            <span>▶️ 1.5K plays</span>
+          </div>
+        </div>
+        <button class="episode-play" aria-label="Play episode">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- Subscribe CTA -->
+    <section class="subscribe-cta">
+      <h2>Subscribe <span class="accent">Everywhere</span></h2>
+      <p>Get new episodes delivered straight to your favorite podcast app. Never miss a story.</p>
+      
+      <div class="subscribe-platforms">
+        <a href="#spotify" class="subscribe-platform">
+          <svg viewBox="0 0 24 24"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>
+          Spotify
+        </a>
+        
+        <a href="#apple" class="subscribe-platform">
+          <svg viewBox="0 0 24 24"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+          Apple Podcasts
+        </a>
+        
+        <a href="#google" class="subscribe-platform">
+          <svg viewBox="0 0 24 24"><path d="M12 0C5.376 0 0 5.376 0 12s5.376 12 12 12 12-5.376 12-12S18.624 0 12 0zm0 19.104c-3.924 0-7.104-3.18-7.104-7.104S8.076 4.896 12 4.896s7.104 3.18 7.104 7.104-3.18 7.104-7.104 7.104zm0-13.332c-3.432 0-6.228 2.796-6.228 6.228S8.568 18.228 12 18.228 18.228 15.432 18.228 12 15.432 5.772 12 5.772zM12 15a3 3 0 1 1 0-6 3 3 0 0 1 0 6z"/></svg>
+          Google Podcasts
+        </a>
+        
+        <a href="#youtube" class="subscribe-platform">
+          <svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+          YouTube
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Email Capture Section -->
+  <section class="email-capture-section">
+    <div class="email-capture-container">
+      <h2 class="email-capture-title">Get New Episodes <span class="accent">First</span></h2>
+      <p class="email-capture-subtitle">Join 1,200+ healthcare workers getting notified about new podcast episodes, behind-the-scenes content, and exclusive interviews.</p>
+      
+      <form class="email-form" id="emailForm">
+        <input type="email" class="email-input" placeholder="Enter your email" required aria-label="Email address">
+        <button type="submit" class="email-submit">Join 1,200+ HCWs</button>
+      </form>
+      
+      <p class="email-privacy">🔒 We respect your privacy. Unsubscribe anytime. <a href="#privacy">Privacy Policy</a></p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div style="display:flex;align-items:center;gap:12px">
+            <img src="logo.png" alt="Stat Society" class="footer-logo">
+            <span class="footer-brand-name">Stat<span>Society</span></span>
+          </div>
+          <p class="footer-tagline">Where healthcare workers go to be real. The unfiltered digital sanctuary for HCWs.</p>
+          <div class="footer-social">
+            <a href="https://x.com/statsocietyhq" class="social-link" aria-label="X">
+              <svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+            <a href="https://instagram.com/statsocietyhq" class="social-link" aria-label="Instagram">
+              <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+            </a>
+            <a href="https://facebook.com/statsociety" class="social-link" aria-label="Facebook">
+              <svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+            </a>
+            <a href="https://open.spotify.com/show/statsociety" class="social-link" aria-label="Spotify">
+              <svg viewBox="0 0 24 24"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>
+            </a>
+          </div>
+        </div>
+        
+        <div class="footer-column">
+          <h4>Explore</h4>
+          <div class="footer-links">
+            <a href="about.html">About Us</a>
+            <a href="confess.html">Confessions</a>
+            <a href="podcast.html">Podcast</a>
+            <a href="drblue.html">Dr. Blue</a>
+            <a href="memes.html">Memes</a>
+          </div>
+        </div>
+        
+        <div class="footer-column">
+          <h4>Community</h4>
+          <div class="footer-links">
+            <a href="confess.html">Submit Story</a>
+            <a href="#guidelines">Guidelines</a>
+            <a href="#newsletter">Newsletter</a>
+            <a href="#events">Events</a>
+          </div>
+        </div>
+        
+        <div class="footer-column">
+          <h4>Legal</h4>
+          <div class="footer-links">
+            <a href="#privacy">Privacy Policy</a>
+            <a href="#terms">Terms of Use</a>
+            <a href="#cookies">Cookie Policy</a>
+            <a href="#contact">Contact Us</a>
+          </div>
+        </div>
+      </div>
+      
+      <div class="footer-bottom">
+        <p class="footer-copyright">© 2025 Stat Society. All rights reserved. Built for healthcare workers, by healthcare workers.</p>
+        <div class="footer-legal">
+          <a href="#privacy">Privacy</a>
+          <a href="#terms">Terms</a>
+          <a href="#cookies">Cookies</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Exit Popup -->
+  <div class="exit-popup" id="exitPopup">
+    <div class="exit-popup-content">
+      <button class="exit-popup-close" aria-label="Close">&times;</button>
+      <div class="exit-popup-icon">🎧</div>
+      <h3 class="exit-popup-title">Don't Miss an Episode</h3>
+      <p class="exit-popup-text">Join 1,200+ healthcare workers getting notified about new podcast episodes and exclusive content.</p>
+      <form class="email-form" id="exitEmailForm">
+        <input type="email" class="email-input" placeholder="Enter your email" required>
+        <button type="submit" class="email-submit">Join the Community</button>
+      </form>
+      <p class="email-privacy">🔒 No spam. Unsubscribe anytime.</p>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast">
+    <div class="toast-icon">✓</div>
+    <span class="toast-text">You're in! Welcome to Stat Society.</span>
+  </div>
+
+  <script>
+    // Navigation scroll
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 50);
+    });
+
+    // Email forms
+    const emailForms = document.querySelectorAll('#emailForm, #exitEmailForm');
+    emailForms.forEach(form => {
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const email = form.querySelector('input[type="email"]').value;
+        
+        try {
+          await fetch('https://hook.make.com/YOUR_EMAIL_WEBHOOK_ID', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({
+              email: email,
+              source: 'podcast_page',
+              timestamp: new Date().toISOString()
+            })
+          });
+        } catch (e) {}
+        
+        showToast('You\'re in! Welcome to Stat Society.');
+        form.reset();
+        closeExitPopup();
+        gtag('event', 'newsletter_signup', {event_category: 'conversion'});
+      });
+    });
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.querySelector('.toast-text').textContent = message;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 4000);
+    }
+
+    // Exit intent
+    const exitPopup = document.getElementById('exitPopup');
+    let exitIntentShown = false;
+    let lastY = 0;
+
+    document.addEventListener('mousemove', (e) => {
+      if (exitIntentShown || isPopupOpen()) return;
+      if (e.clientY < 10 && e.clientY < lastY) {
+        showExitPopup();
+      }
+      lastY = e.clientY;
+    });
+
+    function showExitPopup() {
+      exitIntentShown = true;
+      exitPopup.classList.add('active');
+      gtag('event', 'exit_intent_popup_shown');
+    }
+
+    function closeExitPopup() {
+      exitPopup.classList.remove('active');
+    }
+
+    function isPopupOpen() {
+      return exitPopup.classList.contains('active');
+    }
+
+    exitPopup.querySelector('.exit-popup-close').addEventListener('click', closeExitPopup);
+    exitPopup.addEventListener('click', (e) => {
+      if (e.target === exitPopup) closeExitPopup();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeExitPopup();
+    });
+  </script>
+</body>
+</html>
